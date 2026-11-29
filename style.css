@@ -152,6 +152,15 @@ nav a:hover, nav a:focus-visible { color: var(--text); }
 .wto-section .shot-grid { margin-top: 48px; }
 #not-a-bug { border-top: 1px solid var(--line); padding-top: 72px; }
 
+/* Our team */
+.team { padding: 72px 0; border-top: 1px solid var(--line); }
+.team-grid { list-style: none; padding: 0; margin: 28px 0 0; max-width: 640px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.member { text-align: center; }
+.member img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 16px; }
+.member h3 { font-size: 21px; margin: 0 0 4px; }
+@media (max-width: 520px) { .team-grid { gap: 16px; } .member h3 { font-size: 17px; } }
+.member p { color: var(--accent); font: 600 13px/1.4 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+
 @media (max-width: 860px) {
   .lineup-grid { grid-template-columns: 1fr; }
   .wto-logo { width: 170px; }
