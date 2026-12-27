@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newsletter · Kompound Studio</title>
+  <meta name="description" content="News about Kompound Studio's games, demos and releases by email. Only a few emails, unsubscribe any time.">
+  <meta property="og:title" content="Kompound Studio newsletter">
+  <meta property="og:description" content="News about our games, demos and releases by email.">
+  <meta property="og:image" content="https://kompoundstd.github.io/assets/video/trailer-poster.jpg">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://kompoundstd.github.io/newsletter/">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=4">
+</head>
+<body class="page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="../"><img src="../assets/kompound-logo.png" width="36" height="40" alt="Kompound Studio"></a>
+      <nav aria-label="Main">
+        <a href="../#games">Games</a>
+        <a href="../#about">About</a>
+        <a href="../#team">Team</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap newsletter">
+    <p class="eyebrow">Newsletter</p>
+    <h1>Be the first to hear about our games</h1>
+    <p class="lead">News about our games, demos and releases, by email. We only send a few, and you can unsubscribe any time.</p>
+
+    <!-- The sign-up form comes from Kit (kit.com): its texts, button and "check your email" message are edited there.
+         Kit's script puts the form where the script tag stands. -->
+    <div class="signup" id="signup">
+      <p class="signup-wait" id="signup-wait" hidden>Loading the sign-up form...</p>
+      <script async data-uid="5f92a80c24" src="https://kompound-studio.kit.com/5f92a80c24/index.js" onerror="window.signupFailed = true"></script>
+      <!-- Shown when Kit's script is blocked or slow -->
+      <div class="signup-fallback" id="signup-fallback" hidden>
+        <p>The sign-up form didn't load here. An ad blocker may have stopped it.</p>
+        <a class="btn primary" href="https://kompound-studio.kit.com/5f92a80c24" target="_blank" rel="noopener">Open the sign-up form</a>
+      </div>
+      <noscript>
+        <p>The sign-up form needs JavaScript. Please turn it on and reload this page.</p>
+      </noscript>
+    </div>
+
+    <p class="consent">By signing up, you agree that Kompound Studio may email you news about its games. You can withdraw
+      that at any time with the unsubscribe link in every email. See our <a href="../privacy.html">privacy page</a>.</p>
+
+    <p class="page-more"><a href="https://store.steampowered.com/app/5440380/Not_a_Bug_Idle_Defense/" target="_blank" rel="noopener">NOT A BUG: Idle Defense on Steam</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© <span data-year>2026</span> KompoundStd</span>
+      <span class="footer-links"><a href="../">Home</a><a href="../privacy.html">Privacy</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector("[data-year]").textContent = new Date().getFullYear();
+
+    // Kit's script swaps itself for the form. Until then "Loading"; blocked, or nothing after 5 seconds, and the
+    // fallback shows; a form that arrives late still takes its place.
+    (function () {
+      const box = document.getElementById("signup");
+      const wait = document.getElementById("signup-wait");
+      const fallback = document.getElementById("signup-fallback");
+      let late = false;
+      function update() {
+        const ready = !!box.querySelector("form");
+        const failed = window.signupFailed || late;
+        wait.hidden = ready || failed;
+        fallback.hidden = ready || !failed;
+      }
+      new MutationObserver(update).observe(box, { childList: true });
+      window.addEventListener("error", (e) => { if (e.target.dataset && e.target.dataset.uid) update(); }, true);
+      setTimeout(() => { late = true; update(); }, 5000);
+      update();
+    })();
+  </script>
+</body>
+</html>

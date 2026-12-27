@@ -165,3 +165,43 @@ nav a:hover, nav a:focus-visible { color: var(--text); }
   .lineup-grid { grid-template-columns: 1fr; }
   .wto-logo { width: 170px; }
 }
+
+/* Footer links, and the newsletter and privacy pages */
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; }
+.footer-row > :first-child { white-space: nowrap; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.page > main { flex: 1; width: 100%; }
+
+.newsletter { max-width: 640px; padding-top: 64px; padding-bottom: 64px; }
+.newsletter h1 { font-size: clamp(32px, 5vw, 46px); letter-spacing: -.02em; }
+.lead { color: var(--muted); font-size: 18px; }
+.signup { margin: 28px 0 18px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.signup-wait { color: var(--muted); margin: 0; }
+.signup-fallback[hidden], .signup-wait[hidden] { display: none; }
+.consent { color: var(--muted); font-size: 14px; }
+.page-more { margin: 28px 0 0; }
+
+/* Kit's form in the site's colours. Kit writes its own as inline styles, hence the !important. Its heading and
+   subheading are hidden: the page already has them. */
+.signup .formkit-form { background: none !important; border: 0 !important; border-radius: 0 !important; max-width: none; margin: 0; font-family: inherit; }
+.signup .formkit-form [data-style="minimal"] { padding: 0 !important; }
+.signup .formkit-background, .signup .formkit-header, .signup .formkit-subheader { display: none !important; }
+.signup .formkit-form .formkit-fields { margin-top: 0 !important; }
+.signup .formkit-form .formkit-input { background: var(--bg) !important; color: var(--text) !important; border-color: #59606e !important; border-radius: 8px !important; font: 400 16px/1.4 Inter, sans-serif !important; }
+.signup .formkit-form .formkit-submit { background: var(--accent) !important; color: #041416 !important; border-radius: 8px !important; font: 600 16px/1.4 Inter, sans-serif !important; }
+.signup .formkit-form .formkit-input:focus-visible, .signup .formkit-form .formkit-submit:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 3px; }
+.signup .formkit-form .formkit-submit { overflow: visible; }
+.signup .formkit-form .formkit-guarantee { color: var(--muted) !important; }
+.signup .formkit-form .formkit-alert-error, .signup .formkit-form .formkit-alert-error * { color: #a82c08 !important; }
+.signup .formkit-powered-by-convertkit { filter: invert(1); }   /* its lettering is dark */
+
+.prose { padding-top: 56px; padding-bottom: 64px; }
+.prose h1 { font-size: clamp(32px, 5vw, 46px); }
+.prose h2 { font-size: 24px; margin-top: 1.6em; }
+.prose p, .prose li { color: #c3c8d1; }
+.prose li { margin-bottom: .35em; }
+.prose .updated { color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) {
+  .newsletter, .prose { padding-top: 36px; }
+  .signup { padding: 18px; }
+}
