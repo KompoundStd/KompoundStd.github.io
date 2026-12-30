@@ -9,4 +9,5 @@ A static site for GitHub Pages: `index.html`, `style.css`, `site.js`, `assets/`.
 - **Preview locally:** any static server, e.g. `node serve.js "E:/KompoundStd Website" 8731`.
 - **Newsletter** (`newsletter/index.html`, opened by a button in NOT A BUG): the form comes from Kit (kit.com), whose
   form editor holds its texts; the page's colours for it are at the end of `style.css`. **Privacy** is `privacy.html`:
-  update it when the newsletter, the game's Feedback form or anything the site loads changes.
+  update it when the newsletter, the game's Feedback form, the Steam demo's start counter or anything
+  the site loads changes.
